@@ -1,0 +1,8 @@
+{
+  "graph": "graph-manifest.example.json",
+  "task": "review",
+  "targets": ["sym:OrderService.place"],
+  "required": ["sym:OrderService.place", "sym:CheckoutHandler.submit"],
+  "budget_chars": 1200,
+  "max_depth": 2
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "repo_root": ".",
+    "generated_at": "2026-12-24",
+    "parser": "ast-v1",
+    "fingerprint_algorithm": "sha256",
+    "node_count": 6,
+    "edge_count": 5
+  },
+  "nodes": [
+    {"id": "file:src/order/service.py", "kind": "file", "path": "src/order/service.py", "language": "python", "sha256": "aa11"},
+    {"id": "sym:OrderService.place", "kind": "symbol", "qualified_name": "OrderService.place", "path": "src/order/service.py", "line": 10},
+    {"id": "sym:InventoryClient.reserve", "kind": "symbol", "qualified_name": "InventoryClient.reserve", "path": "src/inventory/client.py", "line": 24},
+    {"id": "sym:CheckoutHandler.submit", "kind": "symbol", "qualified_name": "CheckoutHandler.submit", "path": "src/checkout/handler.py", "line": 8},
+    {"id": "table:orders", "kind": "table", "path": "migrations/001_init.sql", "name": "orders"},
+    {"id": "cfg:ORDER_TIMEOUT_SEC", "kind": "config", "path": "config.yml", "key": "ORDER_TIMEOUT_SEC"}
+  ],
+  "edges": [
+    {"from": "file:src/order/service.py", "to": "sym:OrderService.place", "kind": "defines",
+     "evidence": "src/order/service.py:10", "explanation": "OrderService.place 在第 10 行定义于 service.py", "confidence": "high"},
+    {"from": "sym:OrderService.place", "to": "sym:InventoryClient.reserve", "kind": "calls",
+     "evidence": "src/order/service.py:14", "explanation": "place() 在第 14 行调用 reserve() 锁定库存", "confidence": "high"},
+    {"from": "sym:CheckoutHandler.submit", "to": "sym:OrderService.place", "kind": "calls",
+     "evidence": "src/checkout/handler.py:12", "explanation": "提交订单入口调用 OrderService.place 创建订单", "confidence": "high"},
+    {"from": "sym:OrderService.place", "to": "table:orders", "kind": "references",
+     "evidence": "src/order/service.py:18", "explanation": "place() 通过 Order ORM 模型写入 orders 表", "confidence": "high"},
+    {"from": "sym:OrderService.place", "to": "cfg:ORDER_TIMEOUT_SEC", "kind": "reads_config",
+     "evidence": "src/order/service.py:21", "explanation": "place() 读取 ORDER_TIMEOUT_SEC 作为锁库存超时", "confidence": "high"}
+  ]
+}
